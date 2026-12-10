@@ -53,3 +53,7 @@ Bu depodaki bütün IP adresleri (yerel ağ ve VPN ağı dahil), anahtarlar ve k
 ---
 
 **English summary:** Step-by-step guide (in Turkish) to run a WireGuard VPN server on a Raspberry Pi with PiVPN, add an iPhone via QR code, forward UDP 51820 on a TP-Link Deco or an ISP router, test from mobile data, and troubleshoot the three real problems we hit: a lost DHCP reservation, a changed home IP after switching ISPs, and CGNAT.
+
+## Lisans
+
+[CC BY 4.0](LICENSE) — kaynak göstererek serbestçe kullanabilir, kopyalayabilir ve uyarlayabilirsiniz.
