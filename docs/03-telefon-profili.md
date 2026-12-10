@@ -4,6 +4,8 @@ Her cihaz (telefon, dizüstü) için ayrı bir **profil** açılır. Profil; cih
 
 ## Profil oluşturmak
 
+**Pi'da:**
+
 ```bash
 pivpn add
 ```
@@ -31,11 +33,17 @@ AllowedIPs = 0.0.0.0/0
 
 ## Karekodu göstermek
 
+**Pi'da:**
+
 ```bash
 pivpn -qr iphone
 ```
 
-Terminalde bir karekod çıkar. Terminal penceresini karekod tamamen görünecek kadar büyütün.
+Terminalde bir karekod çıkar. Terminal penceresini karekod tamamen görünecek kadar büyütün; karekod bozuk görünürse yazı boyutunu küçültün.
+
+- **macOS:** Terminal veya iTerm2 sorunsuz gösterir.
+- **Linux:** her modern terminal gösterir.
+- **Windows:** **Windows Terminal** kullanın (eski `cmd` penceresi karekodu bozabilir).
 
 ## iPhone'a eklemek
 
@@ -50,6 +58,8 @@ Android'de de aynı: Play Store'dan **WireGuard** → **+** → **QR kodu tara**
 > Karekod, telefonun gizli anahtarını içerir. **Ekran görüntüsünü almayın, kimseyle paylaşmayın.** Telefon eklendikten sonra karekoda bir daha gerek yok; yeni cihaz için yeni profil açın.
 
 ## Faydalı komutlar
+
+**Pi'da:**
 
 ```bash
 pivpn -l          # profilleri listele

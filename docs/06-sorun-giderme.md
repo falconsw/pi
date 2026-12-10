@@ -6,6 +6,8 @@ Kurulum aylarca sorunsuz çalıştı; sonra bir gün telefon bağlanmadı. Sebep
 
 Telefonda mobil veriyle tüneli açarken Pi'da dinleyin:
 
+**Pi'da:**
+
 ```bash
 sudo apt install -y tcpdump
 sudo tcpdump -ni eth0 udp port 51820
@@ -25,6 +27,8 @@ sudo tcpdump -ni eth0 udp port 51820
 
 **Belirti:** Telefondaki profil eski IP'ye bağlanmaya çalışıyor. Kontrol:
 
+**Pi'da:**
+
 ```bash
 curl -4 https://ifconfig.me ; echo
 grep Endpoint ~/configs/iphone.conf
@@ -33,6 +37,8 @@ grep Endpoint ~/configs/iphone.conf
 İkisi farklıysa profil eski adreste kalmış.
 
 **Çözüm:**
+
+**Pi'da:**
 
 ```bash
 # PiVPN'in bundan sonra açacağı profiller için
@@ -52,11 +58,25 @@ IP'niz sık değişiyorsa IP yerine dinamik DNS adı kullanın ([Deco DDNS](04a-
 
 1. Router'ın WAN IP'si ile <https://ifconfig.me>'nin gösterdiği IP farklı mı? Farklıysa ve araya kendi modeminiz girmiyorsa CGNAT.
 2. WAN IP `100.64.0.0/10` (`100.64.x.x`–`100.127.x.x`) aralığında mı? Bu aralık CGNAT'a ayrılmıştır.
-3. Pi'dan internete giden yolun ilk duraklarına bakın:
+3. İnternete giden yolun ilk duraklarına bakın (Pi'dan ya da evdeki bilgisayardan):
+
+   **Pi'da / Bilgisayarda — Linux:**
 
    ```bash
    sudo apt install -y traceroute
    traceroute -n -m 4 1.1.1.1
+   ```
+
+   **Bilgisayarda — macOS:**
+
+   ```bash
+   traceroute -n -m 4 1.1.1.1
+   ```
+
+   **Bilgisayarda — Windows (PowerShell):**
+
+   ```powershell
+   tracert -d -h 4 1.1.1.1
    ```
 
    Router'dan (1. durak) hemen sonra yine özel bir adres (`10.x`, `172.16–31.x`, `100.64–127.x`) görünüyorsa operatör sizi kendi NAT'ının arkasına koymuş olabilir.
@@ -71,6 +91,8 @@ Bizde operatör değiştikten sonra tam olarak bu tablo vardı: ilk duraktan son
 
 El sıkışma var, ama telefonda sayfalar açılmıyor.
 
+**Pi'da:**
+
 ```bash
 sysctl net.ipv4.ip_forward               # 1 olmalı
 sudo iptables -t nat -S POSTROUTING      # VPN ağınız için MASQUERADE olmalı
@@ -78,6 +100,8 @@ grep pivpnNET /etc/pivpn/wireguard/setupVars.conf
 ```
 
 Bizde PiVPN birkaç kez yeniden kurulmuştu ve NAT kuralı **eski kurulumun ağını** (`10.7.0.0/24`) gösteriyordu; yeni ağ `10.6.0.0/24` idi. Düzeltme (kendi ağınızı ve arabiriminizi yazın):
+
+**Pi'da:**
 
 ```bash
 sudo sysctl -w net.ipv4.ip_forward=1
@@ -90,8 +114,15 @@ sudo netfilter-persistent save           # kurallar yeniden başlatmada kalsın
 
 Pi'a SSH ile giremiyorsanız (şifre unutulmuş, SSH kapalı) karttan sıfırlayabilirsiniz; WireGuard ayarları silinmez.
 
-1. Pi'ı kapatın, microSD'yi bilgisayara takın. Yalnız `bootfs` bölümü görünür.
-2. `bootfs` içine `firstrun.sh` adında bir betik koyun; betik ilk kullanıcıya yeni şifre verir, SSH'yi açar ve kendini siler:
+1. Pi'ı kapatın, microSD'yi bilgisayara takın. Yalnız `bootfs` bölümü görünür:
+   - **macOS:** Finder'da ve `/Volumes/bootfs` altında.
+   - **Linux:** genelde `/media/<kullanıcı>/bootfs`.
+   - **Windows:** yeni bir sürücü harfi olarak (`bootfs`). Windows diğer bölümü "biçimlendirilsin mi" diye sorabilir: **Hayır** deyin, biçimlendirirseniz Pi'daki her şey silinir.
+2. `bootfs` içine `firstrun.sh` adında bir betik koyun; betik ilk kullanıcıya yeni şifre verir, SSH'yi açar ve kendini siler.
+
+   Dosya **Linux satır sonlarıyla (LF)** kaydedilmeli; yoksa Pi betiği çalıştıramaz:
+   - **macOS / Linux:** herhangi bir düz metin düzenleyici (`nano`, VS Code). macOS TextEdit'te *Biçim → Düz Metin Yap*.
+   - **Windows:** Not Defteri yerine **VS Code** (sağ altta `CRLF` → `LF`) veya **Notepad++** (*Düzen → Satır Sonu Dönüştürme → Unix (LF)*).
 
    ```bash
    #!/bin/bash
@@ -103,17 +134,19 @@ Pi'a SSH ile giremiyorsanız (şifre unutulmuş, SSH kapalı) karttan sıfırlay
    exit 0
    ```
 
-3. `bootfs/cmdline.txt` dosyasının **tek satırının sonuna**, boşlukla şunu ekleyin:
+3. `bootfs/cmdline.txt` dosyasının **tek satırının sonuna**, boşlukla şunu ekleyin (dosya tek satır kalmalı, alt satıra geçmeyin):
 
    ```
    systemd.run=/boot/firmware/firstrun.sh systemd.run_success_action=reboot systemd.unit=kernel-command-line.target
    ```
 
-4. Kartı Pi'a takın. Pi betiği bir kez çalıştırıp yeniden başlar; artık yeni şifreyle `ssh <kullanıcı>@raspberrypi.local` ile girebilirsiniz. Girince `passwd` ile şifreyi değiştirin.
+4. Kartı bilgisayardan güvenli çıkarın (macOS: Finder'da ⏏, Windows: *Donanımı Güvenle Kaldır*, Linux: `umount`), Pi'a takın. Pi betiği bir kez çalıştırıp yeniden başlar; artık yeni şifreyle `ssh <kullanıcı>@raspberrypi.local` ile girebilirsiniz (macOS / Linux / Windows PowerShell'de aynı komut). Girince `passwd` ile şifreyi değiştirin.
 
 Bu, Raspberry Pi Imager'ın ilk açılış ayarlarında kullandığı yöntemin aynısıdır.
 
 ## Hata ayıklama aracı
+
+**Pi'da:**
 
 ```bash
 pivpn -d

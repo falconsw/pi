@@ -10,6 +10,8 @@ Bizim kurulum: Deco X10, yazılım 1.5.0, operatör modemi yok (Deco internete d
 
 1. Cihaz listesinden `raspberrypi`'yi seçin. Listede adını göremezseniz MAC adresine bakın; Pi'da şu komutla öğrenilir:
 
+   **Pi'da:**
+
    ```bash
    cat /sys/class/net/eth0/address
    ```
@@ -37,7 +39,20 @@ Kaydedin. ([TP-Link SSS 1797](https://www.tp-link.com/us/support/faq/1797))
 
 **Daha Fazla → İnternet Bağlantısı (Internet Connection) → IPv4**
 
-Burada yazan IP, telefonda ya da bilgisayarda <https://ifconfig.me> sayfasının gösterdiği IP ile **aynı olmalı**. Farklıysa (özellikle `100.64.x.x`–`100.127.x.x`, `10.x`, `172.16–31.x`, `192.168.x` ile başlıyorsa) Deco'nun önünde başka bir NAT var: ya bir operatör modemi ya da operatörün CGNAT'ı. Bkz. [sorun giderme](06-sorun-giderme.md#3-cgnat-dışarıdan-gelen-hiçbir-şey-eve-ulaşmıyor).
+Burada yazan IP, evin internete çıktığı IP ile **aynı olmalı**. Evin IP'sini öğrenmek için telefonda ya da bilgisayarda <https://ifconfig.me> sayfasını açın veya:
+
+**Bilgisayarda — macOS / Linux:**
+
+```bash
+curl -4 https://ifconfig.me ; echo
+```
+
+**Bilgisayarda — Windows (PowerShell):**
+
+```powershell
+curl.exe -4 https://ifconfig.me
+```
+ Farklıysa (özellikle `100.64.x.x`–`100.127.x.x`, `10.x`, `172.16–31.x`, `192.168.x` ile başlıyorsa) Deco'nun önünde başka bir NAT var: ya bir operatör modemi ya da operatörün CGNAT'ı. Bkz. [sorun giderme](06-sorun-giderme.md#3-cgnat-dışarıdan-gelen-hiçbir-şey-eve-ulaşmıyor).
 
 ## (İsteğe bağlı) Dinamik DNS
 

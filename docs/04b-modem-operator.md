@@ -7,9 +7,26 @@ Türkiye'de operatörlerin verdiği modemler (ZTE, Huawei, Zyxel, TP-Link, Sagem
 ## 0. Modemin arayüzüne girmek
 
 1. Modemin adresini bulun — bilgisayarınızın **varsayılan ağ geçidi**:
-   - Mac: `route -n get default | grep gateway`
-   - Windows: `ipconfig` → "Varsayılan Ağ Geçidi"
-   - Linux / Pi: `ip route | grep default`
+
+   **Bilgisayarda — macOS:**
+
+   ```bash
+   route -n get default | grep gateway
+   ```
+
+   **Bilgisayarda — Linux:**
+
+   ```bash
+   ip route | grep default
+   ```
+
+   **Bilgisayarda — Windows (PowerShell):**
+
+   ```powershell
+   (Get-NetRoute -DestinationPrefix 0.0.0.0/0).NextHop
+   ```
+
+   (ya da `ipconfig` → "Varsayılan Ağ Geçidi")
 
    Genelde `192.168.1.1`, `192.168.0.1` veya `192.168.2.1`'dir.
 2. Tarayıcıda bu adresi açın.
@@ -18,6 +35,8 @@ Türkiye'de operatörlerin verdiği modemler (ZTE, Huawei, Zyxel, TP-Link, Sagem
 ## 1. Pi'a sabit adres (DHCP rezervasyonu)
 
 Pi'ın MAC adresini alın:
+
+**Pi'da:**
 
 ```bash
 cat /sys/class/net/eth0/address

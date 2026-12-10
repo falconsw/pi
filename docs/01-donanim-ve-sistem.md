@@ -22,19 +22,62 @@
    - **Wi-Fi:** boş bırakın (kablo kullanacağız).
    - **Yerel ayarlar:** saat dilimi `Europe/Istanbul`, klavye `tr`.
    - **Hizmetler → SSH'yi etkinleştir.** Mümkünse *yalnız açık anahtar ile kimlik doğrulama* seçip bilgisayarınızın SSH açık anahtarını yapıştırın; olmazsa şifreyle giriş.
+
+   Bilgisayarınızda SSH anahtarı yoksa oluşturun ve açık anahtarı ekrana yazdırın:
+
+   **Bilgisayarda — macOS / Linux:**
+
+   ```bash
+   ssh-keygen -t ed25519            # sorulara Enter ile geçebilirsiniz
+   cat ~/.ssh/id_ed25519.pub        # bu satırı Imager'a yapıştırın
+   ```
+
+   **Bilgisayarda — Windows (PowerShell):**
+
+   ```powershell
+   ssh-keygen -t ed25519
+   Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
+   ```
 7. **Yaz**'a basın, bitince kartı çıkarın.
 
 ## İlk açılış ve bağlantı
 
 1. Kartı Pi'a takın, ethernet kablosunu modeme bağlayın, güç verin. İlk açılış 1–2 dakika sürer.
-2. Aynı ağdaki bilgisayardan bağlanın:
+2. Aynı ağdaki bilgisayardan bağlanın. Komut üç sistemde de aynıdır (Windows 10/11'de SSH hazır gelir):
+
+   **Bilgisayarda — macOS / Linux / Windows (PowerShell):**
 
    ```bash
    ssh pi@raspberrypi.local
    ```
 
-   `raspberrypi.local` bulunamazsa Pi'ın IP adresini modemin cihaz listesinden bulun (`ssh pi@192.168.x.y`).
+   `raspberrypi.local` bulunamazsa Pi'ın adresini bulun:
+
+   **Bilgisayarda — macOS:**
+
+   ```bash
+   ping -c 1 raspberrypi.local
+   arp -a | grep -i -E "b8:27:eb|dc:a6:32|e4:5f:1|d8:3a:dd|2c:cf:67"   # Raspberry Pi MAC önekleri
+   ```
+
+   **Bilgisayarda — Linux:**
+
+   ```bash
+   ping -c 1 raspberrypi.local
+   ip neigh | grep -i -E "b8:27:eb|dc:a6:32|e4:5f:01|d8:3a:dd|2c:cf:67"
+   ```
+
+   **Bilgisayarda — Windows (PowerShell):**
+
+   ```powershell
+   ping -4 -n 1 raspberrypi.local
+   arp -a | Select-String "b8-27-eb|dc-a6-32|e4-5f-01|d8-3a-dd|2c-cf-67"
+   ```
+
+   Ya da modemin cihaz listesine bakın. Sonra `ssh pi@<Pi'ın adresi>` ile bağlanın.
 3. Sistemi güncelleyin ve yeniden başlatın:
+
+   **Pi'da:**
 
    ```bash
    sudo apt update && sudo apt full-upgrade -y
@@ -42,6 +85,8 @@
    ```
 
 4. Pi'ın yerel IP adresini ve ağ arabirimini not edin (sonraki adımlarda lazım):
+
+   **Pi'da:**
 
    ```bash
    ip -br addr

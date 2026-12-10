@@ -12,6 +12,8 @@ WireGuard, doğru anahtarı olmayan birinden gelen pakete **hiç cevap vermez**;
 - Karekodu ve `.conf` dosyalarını paylaşmayın, ekran görüntüsünü almayın, buluta yedeklemeyin.
 - Telefon kaybolursa ya da bir anahtar sızdıysa profili hemen silin:
 
+  **Pi'da:**
+
   ```bash
   pivpn -r iphone
   ```

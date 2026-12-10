@@ -6,11 +6,15 @@
 
 Pi'a SSH ile bağlıyken:
 
+**Pi'da:**
+
 ```bash
 curl -L https://install.pivpn.io | bash
 ```
 
 İnternetten indirilen bir betiği doğrudan çalıştırmak istemezseniz önce indirip okuyun:
+
+**Pi'da:**
 
 ```bash
 curl -L https://install.pivpn.io -o pivpn-install.sh
@@ -52,6 +56,8 @@ pivpnHOST=<evin genel IP'si>
 ```
 
 ## Kurulumu kontrol etmek
+
+**Pi'da:**
 
 ```bash
 sudo systemctl is-enabled wg-quick@wg0   # enabled

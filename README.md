@@ -21,6 +21,13 @@ Evdeki bir Raspberry Pi'a **PiVPN** ile **WireGuard** VPN sunucusu kurup telefon
 
 Aralık 2026 itibarıyla güncel sürümler: Raspberry Pi Imager 2.0.12, Raspberry Pi OS Lite 64-bit `2026-12-10` (Debian 13 "trixie"), PiVPN v4.11.2, WireGuard iOS 1.0.16 (iOS 15+), WireGuard Android 1.0.20260315. Rehber bookworm ile test edildi; trixie ile kuracaksanız PiVPN'in trixie desteğini [sürüm notlarından](https://github.com/PiVPN/PiVPN/releases) kontrol edin.
 
+## Komutlar nerede çalışır?
+
+Her komut bloğunun üstünde nerede çalıştırılacağı yazar:
+
+- **Pi'da** — Pi'a SSH ile bağlıyken (Raspberry Pi OS, Linux). Komut her bilgisayardan bağlanınca aynıdır.
+- **Bilgisayarda** — kendi bilgisayarınızda; **macOS** (Terminal), **Linux** (terminal) ve **Windows** (PowerShell, Windows 10/11) için ayrı ayrı verilir.
+
 ## Adımlar
 
 1. [Donanım ve sistem](docs/01-donanim-ve-sistem.md) — Pi'ı hazırlama, sistemi karta yazma, ilk bağlantı
